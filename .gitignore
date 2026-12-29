@@ -1,0 +1,47 @@
+﻿
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+MedSam_env/
+medsam_env/
+
+# Model checkpoints
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# Datasets
+BUSBRA/
+Thyroid Dataset/
+OTU_2d-*/
+OTU_3d-*/
+
+# External MedSAM repository
+MedSAM/
+
+# Generated outputs
+overlay_results/
+results/
+*.png
+*.jpg
+*.jpeg
+
+# Allow selected research visualizations
+!docs/images/
+!docs/images/*.png
+!docs/images/*.jpg
+!docs/images/*.jpeg
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
