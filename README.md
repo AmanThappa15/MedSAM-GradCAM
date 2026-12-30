@@ -1,4 +1,4 @@
-﻿# MedSAM with Grad-CAM++ Explainability
+# MedSAM with Grad-CAM++ Explainability
 
 ## Overview
 
@@ -14,16 +14,19 @@ The project generates ground-truth-guided and prediction-guided explanation maps
 - Segmentation mask and heatmap visualization.
 - Dice and IoU evaluation.
 - Quantitative explanation evaluation.
+- Two-sample thyroid ultrasound demonstration.
 
 ## Repository Structure
 
 - `gradcam/` - Grad-CAM++ implementation.
 - `integration/` - MedSAM and Grad-CAM++ integration.
 - `outputs/` - Generated masks, heatmaps, evaluation results and reports.
-- `demo.ps1` - Single-command demonstration.
+- `demo.ps1` - Single-command thyroid ultrasound demonstration.
 - `run_batch.ps1` - Batch evaluation on test images.
 - `evaluate_batch.py` - Segmentation and CAM evaluation.
 - `evaluate_explanations.py` - Explanation localization evaluation.
+- `make_contact_sheet.py` - Generates a visual summary of test experiments.
+- `visualize_0004.py` - Generates detailed visual comparison for sample 0004.
 
 ## Requirements
 
@@ -49,18 +52,27 @@ The dataset and pretrained MedSAM checkpoint are stored separately and are not i
 
 ## Execution
 
-Run the demonstration from the project root:
+Run the complete thyroid ultrasound demonstration from the project root:
 
 ```powershell
 .\demo.ps1
 ```
 
-The demonstration uses a sample image and its ground-truth mask to generate:
+The demonstration runs two TN3K experiments:
 
-- Ground-truth-guided Grad-CAM++ overlay.
-- Prediction-guided Grad-CAM++ overlay.
-- Explanation heatmaps.
+1. **Training sample 0000:** Demonstrates MedSAM segmentation and Grad-CAM++ explanations on a training image.
+2. **Test sample 0004:** Demonstrates the same pipeline on an independent test image.
+
+Each experiment generates:
+
+- Ground-truth-guided Grad-CAM++ visualization.
+- Prediction-guided Grad-CAM++ visualization.
 - Predicted segmentation mask.
+- Explanation heatmaps.
+
+Generated results are saved in the `outputs/` directory.
+
+**Important:** Both experiments use ground-truth-derived bounding-box prompts. The test experiment is therefore an oracle-prompted segmentation evaluation, not fully automatic segmentation.
 
 For individual images, the integration script accepts image, mask, checkpoint and output paths.
 
