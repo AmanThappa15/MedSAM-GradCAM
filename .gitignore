@@ -45,3 +45,12 @@ results/
 # IDE
 .vscode/
 .idea/
+
+# Local experiment outputs
+outputs/
+
+# Temporary diagnostic scripts
+check_cam_difference.py
+check_mask_overlap.py
+compare_heatmaps.py
+evaluate_localization.py
